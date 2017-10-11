@@ -13,7 +13,7 @@
 
     nano /var/www/網站名稱/public_html/index.html
 
-裡面寫一個簡單的首頁：
+`index.html`裡面寫一個簡單的首頁：
 
     <html>
       <head>
@@ -24,7 +24,7 @@
       </body>
     </html>
 
-準備 Virtual host 設定
+儲存剛剛的網頁檔案，接下來準備 Virtual host 設定
 
     sudo cp /etc/apache2/sites-available/000-default.conf /etc/apache2/sites-available/網站名稱.conf
     sudo nano /etc/apache2/sites-available/網站名稱.conf
@@ -37,7 +37,7 @@
     ErrorLog /var/www/網站名稱/log/error.log
     CustomLog /var/www/網站名稱/log/access.log combined
 
-啟動剛剛設定的 virtual host
+儲存之後，啟動剛剛設定的 virtual host
 
     sudo a2ensite 網站名稱.conf
     sudo a2dissite 000-default.conf
