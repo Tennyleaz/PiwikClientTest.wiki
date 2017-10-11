@@ -31,11 +31,11 @@
 
 修改*.conf裡面設定：
 
-    ServerName example.com
-    ServerAlias www.example.com
-    DocumentRoot /var/www/example.com/public_html
-    ErrorLog /var/www/test.com/log/error.log
-    CustomLog /var/www/test.com/log/access.log combined
+    ServerName 網站名稱
+    ServerAlias www.網站名稱
+    DocumentRoot /var/www/網站名稱/public_html
+    ErrorLog /var/www/網站名稱/log/error.log
+    CustomLog /var/www/網站名稱/log/access.log combined
 
 啟動剛剛設定的virtual host
 
