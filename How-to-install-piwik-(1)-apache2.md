@@ -1,4 +1,4 @@
-### 安裝apache2  
+### 安裝 apache2  
 
     sudo apt-get install apache2
 
@@ -9,7 +9,7 @@
     sudo chown -R 使用者名稱:使用者名稱 /var/www/網站名稱/public_html
     sudo chmod -R 755 /var/www
 
-準備測試網頁
+準備一個測試網頁
 
     nano /var/www/網站名稱/public_html/index.html
 
@@ -24,12 +24,12 @@
       </body>
     </html>
 
-準備Virtual host設定
+準備 Virtual host 設定
 
     sudo cp /etc/apache2/sites-available/000-default.conf /etc/apache2/sites-available/網站名稱.conf
     sudo nano /etc/apache2/sites-available/網站名稱.conf
 
-修改*.conf裡面設定：
+修改 *.conf 裡面設定：
 
     ServerName 網站名稱
     ServerAlias www.網站名稱
@@ -37,10 +37,11 @@
     ErrorLog /var/www/網站名稱/log/error.log
     CustomLog /var/www/網站名稱/log/access.log combined
 
-啟動剛剛設定的virtual host
+啟動剛剛設定的 virtual host
 
     sudo a2ensite 網站名稱.conf
     sudo a2dissite 000-default.conf
     sudo service apache2 restart
 
 然後用瀏覽器測試吧！
+網址連線到本機的`localhost`，或是用<http://伺服器網址/index.html>試試看。
