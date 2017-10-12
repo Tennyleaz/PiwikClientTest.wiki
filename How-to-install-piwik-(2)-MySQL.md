@@ -9,5 +9,5 @@
     sudo mysql -p  (然後輸入剛才設定的密碼)
     CREATE DATABASE 自訂資料庫名稱;
     CREATE USER 'piwik(或其他名字)'@'localhost' IDENTIFIED BY '新的資料庫密碼';
-    GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES ON 自訂資料庫名稱.* TO 'piwik'@'localhost';
+    GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, ALTER, CREATE TEMPORARY TABLES, LOCK TABLES ON 自訂資料庫名稱.* TO 'piwik(或其他名字)'@'localhost';
     exit
