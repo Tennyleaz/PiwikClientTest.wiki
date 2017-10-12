@@ -17,7 +17,7 @@ Welcome to the PiwikClientTest wiki!
 Piwik Server 會記錄 Client 傳給他的 URL 資訊。利用 URL 的分層結構，我們可以方便的看出每個分類的子功能被點擊/執行的數量。  
 例如我們想記錄程式`WorldCardTeam`，版本`1.1.0`，`同步`功能底下的`NAS同步`功能被執行了一次，我們可以產生如下的網址：
 <http://WorldCardTeam/v1.1.0/Sync/NasSync>  
-Piwik 伺服器收到一個包含以上 URL 的資訊後，會將之解析為網站`WorldCardTeam`的一筆點擊資料：
+Piwik 伺服器收到一個包含以上 URL 的資訊後，會將之解析為網站`WorldCardTeam`的一筆點擊資料：  
 ![](https://imgur.com/Vamb3hn.png)
 
 ### 額外資訊
@@ -28,6 +28,10 @@ Piwik 伺服器收到一個包含以上 URL 的資訊後，會將之解析為網
 * 作業系統 - 例如`Windows 10`。
 * 解析度 - 例如`1920*1080`。
 * 裝置類型 - 利用品牌與型號等資料，Piwik 會顯示訪問者的裝置。
+* 自訂變數 - 每個網站，Piwik 允許五個自訂變數。
+* 進/出頁面 - 使用者來自哪個頁面，前往哪個頁面
+* 站內搜尋關鍵字
+* 載入時間
 
 以下圖例顯示了一個使用者，ID 是 bob，正在使用 Windows 10 的桌上型電腦  
 ![](https://imgur.com/Um1niMr.png)  
