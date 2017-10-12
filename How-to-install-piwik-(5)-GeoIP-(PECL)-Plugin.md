@@ -5,7 +5,8 @@
     sudo pecl install geoip-1.1.1
     sudo nano /etc/php/7.0/apache2/php.ini
 
-編輯`php.ini`，在 Dynamic Extensions 的區域尾端加上
+編輯`php.ini`，這個檔案的位置可以參考第三步 phpinfo 網頁印出來的 Configuration file path 這個欄位。
+在 Dynamic Extensions 的區域尾端加上
 
     extension=geoip.so
 
