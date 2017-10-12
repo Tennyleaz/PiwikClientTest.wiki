@@ -4,6 +4,32 @@ Welcome to the PiwikClientTest wiki!
 
 ### 環境
 這篇文章將會在 ubuntu linux 環境下安裝：  
-`apach2`和`PHP7`，用來執行 Piwik 的網頁伺服器，並接收 Client 端傳送過來的紀錄。  
+`apache2`和`PHP7`，用來執行 Piwik 的網頁伺服器，並接收 Client 端傳送過來的紀錄。  
 `MySQL`，用來儲存每一筆紀錄。  
-`GeoIP(PECL)`是 Piwik 伺服器裡面一個可選的插件，用來判斷 Client 端的IP所在的地理位置。
+`GeoIP(PECL)`是 Piwik 伺服器裡面一個可選的插件，用來判斷 Client 端的IP所在的地理位置。  
+本篇撰寫時，所使用的版本各為：  
+* Ubuntu server 16.04 LTS
+* apache 2.4.18
+* PHP 7.0.22
+* Piwik 3.2.0
+
+### 原理
+Piwik Server 會記錄 Client 傳給他的 URL 資訊。利用 URL 的分層結構，我們可以方便的看出每個分類的子功能被點擊/執行的數量。  
+例如我們想記錄程式`WorldCardTeam`，版本`1.1.0`，`同步`功能底下的`NAS同步`功能被執行了一次，我們可以產生如下的網址：
+<http://WorldCardTeam/v1.1.0/Sync/NasSync>  
+Piwik 伺服器收到一個包含以上 URL 的資訊後，會將之解析為網站`WorldCardTeam`的一筆點擊資料：
+![](https://imgur.com/Vamb3hn.png)
+
+### 額外資訊
+除了 URL，Client 能額外告訴 Piwik Server 的資訊有不少種。比方說，瀏覽器的 UserAgent 資料可以揭露 Client 端的作業系統、語言等，Piwik Client API 還有解析度、載入時間...等記錄用函數可以額外呼叫。  
+在此提出比較關鍵的、對於開發可能有幫助的幾項：  
+* User ID - 一個獨立字串，可以分辨不同使用者。沒有指定的話，Piwik 伺服器會將同一個 IP 在短時間內的訪問視為同一位匿名使用者。
+* 瀏覽器語言 - 例如`zh-TW`，可以用來當作 Client App 語言的辨識。
+* 作業系統 - 例如`Windows 10`。
+* 解析度 - 例如`1920*1080`。
+* 裝置類型 - 利用品牌與型號等資料，Piwik 會顯示訪問者的裝置。
+
+以下圖例顯示了一個使用者，ID 是 bob，正在使用 Windows 10 的桌上型電腦  
+![](https://imgur.com/Um1niMr.png)  
+將滑鼠移動到國旗上，可以看到他的詳細資料如下圖：  
+![](https://imgur.com/yw4IR3z.png)
