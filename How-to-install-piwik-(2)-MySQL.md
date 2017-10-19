@@ -19,3 +19,4 @@ MySQL 的速度是整個 Piwik 伺服器的瓶頸之一。
     innodb_flush_log_at_trx_commit = 2  #預設是1
 
 應該有變快一點。
+[這篇測試文章](http://blog.itpub.net/22664653/viewspace-1063134/)表示，前者設為0速度最快但是比較不安全，預設1的話每次的 SQL 紀錄都會被刷新到硬碟，設為 N (例如100~500間)，比較折衷。
