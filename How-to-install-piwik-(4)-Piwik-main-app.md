@@ -3,8 +3,8 @@
 切換到剛剛的 apache2 路徑
 
     cd /var/www/網站名稱
-    sudo wget http://piwik.org/latest.zip
-    sudo unzip latest.zip
+    sudo wget https://builds.piwik.org/piwik.zip
+    sudo unzip piwik.zip
     sudo mv piwik/* public_html
 
 然後用瀏覽器開啟  
