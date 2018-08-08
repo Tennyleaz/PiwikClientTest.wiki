@@ -8,6 +8,8 @@
     
 加入一行這樣：  
 
+    
+    分 時 日 月 星期 要執行的指令
     5 * * * * www-data /usr/bin/php7.1 /var/www/<網站名稱>/public_html/console core:archive --url=http:/<網站名稱>/ > /<我要放log的目錄>/piwik-archive.log 2>&1
 
 基本上我們要在`/etc/cron.d/`底下建立一個文件，然後以上的指令會排程每小時的05分執行一次。紀錄檔案會輸出到`piwik-archive.log`內。  
