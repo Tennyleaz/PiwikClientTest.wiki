@@ -1,4 +1,4 @@
-### 安裝 GeoIP 插件  
+### 安裝 GeoIP 插件 (Legacy)
 我們安裝`geoip-1.1.1`，因為預設的 geoip 套件目前不相容於 PHP7。
 
     sudo apt-get install php7.0-dev php-geoip libgeoip-dev
