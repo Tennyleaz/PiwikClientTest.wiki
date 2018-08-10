@@ -34,8 +34,8 @@
     ServerName 網站名稱
     ServerAlias www.網站名稱
     DocumentRoot /var/www/網站名稱/public_html
-    ErrorLog /var/www/網站名稱/log/error.log
-    CustomLog /var/www/網站名稱/log/access.log combined
+    ErrorLog /var/www/網站名稱/public_html/log/error.log
+    CustomLog /var/www/網站名稱/public_html/log/access.log combined
 
 儲存之後，啟動剛剛設定的 virtual host
 
