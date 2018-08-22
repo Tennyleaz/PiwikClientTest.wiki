@@ -1,5 +1,8 @@
+### 使用內建的 GeoIP 下載功能
+Matomo 目前的管理員設定網頁內，已經提供按鈕可以一鍵下載 GeoIP 資料庫，通常只需要點幾下滑鼠就可以了。
+
 ### 安裝 GeoIP 插件 (Legacy)
-我們安裝`geoip-1.1.1`，因為預設的 geoip 套件目前不相容於 PHP7。
+或者，我們安裝`geoip-1.1.1`，因為預設的 geoip 套件目前不相容於 PHP7。
 
     sudo apt-get install php7.0-dev php-geoip libgeoip-dev
     sudo pecl install geoip-1.1.1
