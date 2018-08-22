@@ -1,8 +1,6 @@
 ### 安裝 PHP7
 
-    sudo apt-get install php7.0 php7.0-curl php7.0-gd php7.0-cli php-xml php7.0-mbstring
-    sudo apt-get install libapache2-mod-php7.0
-    sudo apt-get install php-mysql
+    sudo apt-get install php7.0 php7.0-curl php7.0-gd php7.0-cli php-xml php7.0-mbstring libapache2-mod-php7.0 php-mysql
 
 要測試 PHP 能不能動，重開 apache2 服務後，在你的`/public_html`建立一個檔案`test.php`：
 
