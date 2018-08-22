@@ -56,6 +56,7 @@
     sudo nano /etc/apache2/sites-available/網站名稱-ssl.conf
 
 編輯設定檔內容，需要填下面兩項：
+其他欄位就參照上方 http server 設定檔案裡面怎麼填就好。
 
     SSLCertificateFile  *.crt檔案的路徑
     SSLCertificateKeyFile  *.key檔案的路徑
