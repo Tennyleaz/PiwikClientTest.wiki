@@ -3,7 +3,7 @@ Welcome to the PiwikClientTest wiki!
 本篇 wiki 寫於 ubuntu server 16.04 版本，桌面版可能可以省略一些安裝包。  
 
 ### 環境
-這篇文章將會在 ubuntu linux 環境下安裝：  
+這篇文章將會安裝：  
 `apache2`和`PHP7`，用來執行 Piwik 的網頁伺服器，並接收 Client 端傳送過來的紀錄。  
 `MySQL`，用來儲存每一筆紀錄。  
 `GeoIP(PECL)`是 Piwik 伺服器裡面一個可選的插件，用來判斷 Client 端的IP所在的地理位置。  
@@ -15,10 +15,11 @@ Welcome to the PiwikClientTest wiki!
 
 ### 原理
 Piwik Server 會記錄 Client 傳給他的 URL 資訊。利用 URL 的分層結構，我們可以方便的看出每個分類的子功能被點擊/執行的數量。  
-例如我們想記錄程式`WorldCardTeam`，版本`1.1.0`，`同步`功能底下的`NAS同步`功能被執行了一次，我們可以產生如下的網址：
-<http://WorldCardTeam/v1.1.0/Sync/NasSync>  
-Piwik 伺服器收到一個包含以上 URL 的資訊後，會將之解析為網站`WorldCardTeam`的一筆點擊資料：  
-![](https://imgur.com/Vamb3hn.png)
+例如我們想記錄程式`MyApp`，版本`1.1.0`，`設定`功能底下的`一般設定`功能被點擊了一次，我們可以產生如下的網址：
+
+    http://MyApp/v1.1.0/Setting/GeneralSetting/Click
+
+Piwik 伺服器收到一個包含以上 URL 的資訊後，會將之解析為網站`MyApp`的一筆點擊資料。
 
 ### 額外資訊
 除了 URL，Client 能額外告訴 Piwik Server 的資訊有不少種。比方說，瀏覽器的 UserAgent 資料可以揭露 Client 端的作業系統、語言等，Piwik Client API 還有解析度、載入時間...等記錄用函數可以額外呼叫。  
