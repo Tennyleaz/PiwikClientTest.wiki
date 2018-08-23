@@ -19,6 +19,19 @@ Piwik Server 會記錄 Client 傳給他的 URL 資訊。利用 URL 的分層結�
 
     http://MyApp/v1.1.0/Setting/GeneralSetting/Click
 
+實際送出的 http request 可能長這樣：
+
+    https://10.10.12.39/piwik.php?
+	idsite=1&
+	rec=1&
+	apiv=1&
+	r=923916&
+	uid=使用者名稱&
+	_idvc=0&res=1920x1080&
+	_id=48181acd22b3edae&
+	url=http://MyApp/v1.1.0/Setting/GeneralSetting/Click&
+	action_name=我的標題
+
 Piwik 伺服器收到一個包含以上 URL 的資訊後，會將之解析為網站`MyApp`的一筆點擊資料。
 
 ### 額外資訊
