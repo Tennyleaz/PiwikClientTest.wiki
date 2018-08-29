@@ -1,12 +1,14 @@
 Welcome to the PiwikClientTest wiki!  
-要從零開始安裝 Piwik server，可以參照這篇 wiki 的(1)~(4)步。第(5)步是安裝GeoIP插件用的，不一定每個人都需要用到。  
+要從零開始安裝 Matomo(舊稱 Piwik) server，可以參照這篇 wiki 的(1)~(4)步。第(5)步是安裝GeoIP插件用的，不一定每個人都需要用到。  
 本篇 wiki 寫於 ubuntu server 16.04 版本，桌面版可能可以省略一些安裝包。  
 
 ### 環境
 這篇文章將會安裝：  
-`apache2`和`PHP7`，用來執行 Piwik 的網頁伺服器，並接收 Client 端傳送過來的紀錄。  
-`MySQL`，用來儲存每一筆紀錄。  
-`GeoIP(PECL)`是 Piwik 伺服器裡面一個可選的插件，用來判斷 Client 端的IP所在的地理位置。  
+1. `apache2`和`PHP7`，用來執行 Matomo(Piwik) 的網頁伺服器，並接收 Client 端傳送過來的紀錄。  
+2. `MySQL`，用來儲存每一筆紀錄的資料庫。  
+3. Matomo 主程式。
+4. `GeoIP(PECL)`是 Matomo(Piwik) 伺服器裡面一個可選的 PHP 插件，用來判斷 Client 端的IP所在的地理位置。(新版的Matomo伺服器網頁已有更快的安裝方式可以取代了)
+
 本篇撰寫時，所使用的版本各為：  
 * Ubuntu server 16.04 LTS
 * apache 2.4.18
@@ -19,7 +21,7 @@ Piwik Server 會記錄 Client 傳給他的 URL 資訊。利用 URL 的分層結�
 
     http://MyApp/v1.1.0/Setting/GeneralSetting/Click
 
-實際送出的 http request 可能長這樣：
+再加上一些其他資訊後，實際送出的 http request 可能長這樣：
 
     https://10.10.12.39/piwik.php?
 	idsite=1&
@@ -27,7 +29,8 @@ Piwik Server 會記錄 Client 傳給他的 URL 資訊。利用 URL 的分層結�
 	apiv=1&
 	r=923916&
 	uid=使用者名稱&
-	_idvc=0&res=1920x1080&
+	_idvc=0&
+	res=1920x1080&
 	_id=48181acd22b3edae&
 	url=http://MyApp/v1.1.0/Setting/GeneralSetting/Click&
 	action_name=我的標題
