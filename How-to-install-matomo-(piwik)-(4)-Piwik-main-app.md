@@ -6,9 +6,9 @@
 
 下載並解壓縮 Matomo server 檔案：
 
-    sudo wget https://builds.piwik.org/piwik.zip
-    sudo unzip piwik.zip
-    sudo mv piwik/* public_html
+    wget https://builds.piwik.org/piwik.zip
+    unzip piwik.zip
+    mv piwik/* public_html
 
 沒意外的話，index.php 會正確放在 `/var/www/網站名稱/public_html/` 路徑，然後用瀏覽器開啟  
 [http://伺服器網址/index.php](http://伺服器網址/index.php)  
