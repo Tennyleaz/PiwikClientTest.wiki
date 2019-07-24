@@ -15,6 +15,9 @@
 MySQL 的速度是整個 Matomo 伺服器的瓶頸之一。  
 參照[這個問題](https://serverfault.com/a/521989)和[這篇文章](http://yaocoder.blog.51cto.com/2668309/1542173)，我嘗試增加了兩件設定到`/etc/mysql/mysql.conf.d/mysqld.cnf`：  
 
+    # /etc/mysql/mysql.conf.d/mysqld.cnf
+    # 或是
+    # /etc/mysql/my.cnf
     sync_binlog = 0  #預設是1
     innodb_flush_log_at_trx_commit = 2  #預設是1
 
